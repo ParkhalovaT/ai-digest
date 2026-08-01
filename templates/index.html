@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дайджест·AI — освой искусственный интеллект с нуля</title>
+  <meta name="description" content="Короткие понятные материалы про нейросети для новичков. Бесплатно.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Плавающие цветные пятна на фоне -->
+  <div class="blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Шапка сайта -->
+  <nav class="nav">
+    <a href="#" class="logo">
+      <span class="logo-badge">AI</span> Дайджест
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#materials">Материалы</a>
+      <a href="#how">Как это работает</a>
+      <a href="#cta">О проекте</a>
+      <a href="#cta" class="btn btn-small btn-primary">Начать</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Главный экран -->
+  <header class="hero">
+    <p class="eyebrow reveal">Бесплатный AI-дайджест · 2026</p>
+    <h1 class="reveal">Освой <span class="grad">искусственный интеллект</span><br>с нуля за 10 минут в день</h1>
+    <p class="lead reveal">
+      Короткие материалы о нейросетях — понятным языком, без воды и хайпа.
+      Начните путь в мир ИИ уже сегодня.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="#materials" class="btn btn-primary">Смотреть материалы</a>
+      <a href="#how" class="btn btn-ghost">Как это работает</a>
+    </div>
+
+    <!-- Статистика -->
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <div class="stat-num" data-count="9">0</div>
+        <div class="stat-label">материалов</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="240">0</div>
+        <div class="stat-label">минут контента</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="100">0</div>
+        <div class="stat-label">% для новичков</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок с карточками -->
+    <section class="section" id="materials">
+      <div class="section-head reveal">
+        <p class="eyebrow">Выберите свой путь</p>
+        <h2>Материалы для старта</h2>
+        <p class="section-sub">Каждая карточка — готовый урок. Нажмите «Открыть материал» и читайте прямо на сайте.</p>
+      </div>
+
+      <!-- Кнопки фильтра по тегам -->
+      <div class="filters reveal" id="filters">
+        <button class="chip active" data-filter="all">Все</button>
+        <button class="chip" data-filter="Для новичков">Для новичков</button>
+        <button class="chip" data-filter="Средний">Средний</button>
+      </div>
+
+      <!-- Сетка карточек -->
+      <div class="grid">
+        {% for m in materials %}
+        <article class="card reveal" data-level="{{ m.level }}" style="--c1: {{ m.c1 }}; --c2: {{ m.c2 }};">
+          <div class="card-top">
+            <span class="emoji">{{ m.emoji }}</span>
+            <span class="tag">{{ m.tag }}</span>
+          </div>
+          <h3 class="card-title">{{ m.title }}</h3>
+          <p class="card-text">{{ m.text }}</p>
+          <div class="card-meta">
+            <span class="meta-item">{{ m.level }}</span>
+            <span class="meta-item">⏱ {{ m.time }}</span>
+            <span class="meta-item">{{ m.lessons }} уроков</span>
+          </div>
+          <!-- Кнопка открывает модальное окно с материалом -->
+          <button class="btn btn-card" data-open="{{ m.id }}">
+            Открыть материал <span class="arrow">→</span>
+          </button>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Блок «Как это работает» -->
+    <section class="section how" id="how">
+      <div class="section-head reveal">
+        <p class="eyebrow">Просто и понятно</p>
+        <h2>Как это работает</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Выберите материал</h3>
+          <p>Тема на любой вкус: от основ до заработка с ИИ.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Откройте и читайте</h3>
+          <p>Короткие уроки на 8–20 минут, всё по делу.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Применяйте сразу</h3>
+          <p>Готовые промпты и шаги — сразу на практике.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta reveal" id="cta">
+      <h2>Готовы сделать первый шаг в мир ИИ?</h2>
+      <p>Откройте первый материал прямо сейчас — это бесплатно и займёт всего 10 минут.</p>
+      <a href="#materials" class="btn btn-light">Начать бесплатно</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Дайджест·AI — изучайте нейросети спокойно и с удовольствием.</p>
+    <p class="footer-small">Сделано с ❤️ для новичков · 2026</p>
+  </footer>
+
+  <!-- Модальное окно с содержимым материала -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      <span class="modal-emoji" id="modalEmoji">🤖</span>
+      <span class="tag" id="modalTag">Основы</span>
+      <h2 id="modalTitle">Заголовок</h2>
+      <div class="modal-content" id="modalContent"><p>Текст</p></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <a href="#cta" class="btn btn-primary btn-full" id="modalCta">Забрать бесплатно</a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <!-- Передаём данные материалов из Python в JavaScript -->
+  <script>
+    const MATERIALS = {{ materials | tojson }};
+  </script>
+</body>
+</html>
